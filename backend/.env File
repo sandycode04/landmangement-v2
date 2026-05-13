@@ -1,0 +1,27 @@
+# Server
+PORT=5000
+NODE_ENV=development
+
+# Database
+MONGODB_URI=mongodb://localhost:27017/land-mgmt
+
+# JWT
+JWT_SECRET=your-super-secret-jwt-key-change-this
+
+# Blockchain
+WEB3_PROVIDER=http://localhost:8545
+CONTRACT_ADDRESS=0x0000000000000000000000000000000000000000
+
+# Encryption
+ENCRYPTION_KEY=your-256-bit-key-here-32-chars-long
+
+# IPFS
+IPFS_HOST=localhost
+IPFS_PORT=5001
+IPFS_PROTOCOL=http
+
+# Email (optional)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password

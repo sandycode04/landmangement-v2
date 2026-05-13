@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: land-mgmt-db
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mongodb_data:/data/db
+
+  ganache:
+    image: trufflesuite/ganache-cli:latest
+    container_name: ganache-local
+    ports:
+      - "8545:8545"
+    command: "--host 0.0.0.0 --mnemonic 'test test test test test test test test test test test junk'"
+
+  ipfs:
+    image: ipfs/go-ipfs:latest
+    container_name: ipfs-node
+    ports:
+      - "5001:5001"
+      - "8080:8080"
+    volumes:
+      - ipfs_data:/data/ipfs
+
+  backend:
+    build: ./backend
+    container_name: land-mgmt-backend
+    ports:
+      - "5000:5000"
+    environment:
+      MONGODB_URI: mongodb://admin:password@mongodb:27017/land-mgmt
+      WEB3_PROVIDER: http://ganache:8545
+      IPFS_HOST: ipfs
+    depends_on:
+      - mongodb
+      - ganache
+      - ipfs
+
+volumes:
+  mongodb_data:
+  ipfs_data:
